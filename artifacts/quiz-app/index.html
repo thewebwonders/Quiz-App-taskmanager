@@ -51,6 +51,7 @@
 
       .hidden { display: none !important; }
 
+      /* ── Icons ── */
       .quiz-icon {
         width: 64px; height: 64px;
         background: linear-gradient(135deg, #6366f1, #4f46e5);
@@ -59,8 +60,11 @@
         margin: 0 auto 28px;
       }
       .quiz-icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .end-icon { background: linear-gradient(135deg, #10b981, #059669); }
+      .icon-excellent { background: linear-gradient(135deg, #f59e0b, #d97706); }
+      .icon-good      { background: linear-gradient(135deg, #10b981, #059669); }
+      .icon-tryagain  { background: linear-gradient(135deg, #ef4444, #dc2626); }
 
+      /* ── Start screen ── */
       .quiz-title { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
       .quiz-subtitle { font-size: 0.9375rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 36px; }
 
@@ -70,6 +74,7 @@
       .quiz-meta-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); }
       .quiz-divider { width: 1px; height: 36px; background: var(--border); align-self: center; }
 
+      /* ── Buttons ── */
       .btn-start {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         width: 100%; padding: 14px 28px;
@@ -83,14 +88,17 @@
       .btn-start:active { background: var(--primary-active); transform: scale(0.99); }
       .btn-start svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
+      /* ── Progress ── */
       .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; text-align: left; }
       .progress-label { font-size: 0.8125rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
       .progress-fraction { font-size: 0.8125rem; font-weight: 500; color: var(--text-sub); }
       .progress-track { width: 100%; height: 6px; background: var(--primary-light); border-radius: 999px; overflow: hidden; margin-bottom: 32px; }
       .progress-bar { height: 100%; background: linear-gradient(90deg, #6366f1, #4f46e5); border-radius: 999px; transition: width 0.35s ease; }
 
+      /* ── Question ── */
       .question-text { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; margin-bottom: 24px; text-align: left; letter-spacing: -0.01em; }
 
+      /* ── Options ── */
       .options-grid { display: flex; flex-direction: column; gap: 12px; text-align: left; }
       .option-btn {
         width: 100%; padding: 14px 18px;
@@ -103,9 +111,50 @@
       }
       .option-btn:hover:not(:disabled) { background: var(--primary-light-hover); border-color: #a5b4fc; }
       .option-btn:active:not(:disabled) { transform: scale(0.99); }
-      .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-      .option-btn:disabled { cursor: default; opacity: 0.7; }
-      .option-btn.selected:disabled { opacity: 1; }
+      .option-btn.correct  { background: #d1fae5; border-color: #10b981; color: #065f46; }
+      .option-btn.wrong    { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+      .option-btn:disabled { cursor: default; opacity: 0.75; }
+      .option-btn.correct:disabled,
+      .option-btn.wrong:disabled { opacity: 1; }
+
+      /* ── Result screen ── */
+      .result-score-ring {
+        width: 110px; height: 110px;
+        border-radius: 50%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        margin: 0 auto 24px;
+        border: 5px solid;
+      }
+      .result-score-ring.ring-excellent { border-color: #f59e0b; background: #fffbeb; }
+      .result-score-ring.ring-good      { border-color: #10b981; background: #ecfdf5; }
+      .result-score-ring.ring-tryagain  { border-color: #ef4444; background: #fef2f2; }
+
+      .result-score-number {
+        font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+      }
+      .ring-excellent .result-score-number { color: #d97706; }
+      .ring-good      .result-score-number { color: #059669; }
+      .ring-tryagain  .result-score-number { color: #dc2626; }
+
+      .result-score-total {
+        font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--text-sub); margin-top: 2px;
+      }
+
+      .result-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .result-message { font-size: 0.9375rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 32px; }
+
+      .result-badge {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+      .badge-excellent { background: #fef3c7; color: #92400e; }
+      .badge-good      { background: #d1fae5; color: #065f46; }
+      .badge-tryagain  { background: #fee2e2; color: #991b1b; }
 
       @media (max-width: 480px) {
         .quiz-card { padding: 32px 20px; }
@@ -161,13 +210,15 @@
           <div class="options-grid" id="options-grid"></div>
         </div>
 
-        <!-- End Screen -->
+        <!-- Result Screen -->
         <div id="end-screen" class="hidden">
-          <div class="quiz-icon end-icon">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div id="result-ring" class="result-score-ring">
+            <span id="result-score-number" class="result-score-number">0</span>
+            <span class="result-score-total">out of 5</span>
           </div>
-          <h2 class="quiz-title" style="font-size:1.5rem">Quiz Complete!</h2>
-          <p class="quiz-subtitle" style="margin-bottom:32px">You answered all 5 questions.</p>
+          <span id="result-badge" class="result-badge"></span>
+          <h2 id="result-title" class="result-title"></h2>
+          <p id="result-message" class="result-message"></p>
           <button class="btn-start" onclick="restartQuiz()">
             Play Again
             <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
@@ -179,22 +230,23 @@
 
     <script>
       var questionBank = [
-        { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Saturn"] },
-        { question: "What is the chemical symbol for gold?", options: ["Go", "Gd", "Au", "Ag"] },
-        { question: "How many sides does a hexagon have?", options: ["Five", "Six", "Seven", "Eight"] },
-        { question: "Who painted the Mona Lisa?", options: ["Michelangelo", "Raphael", "Leonardo da Vinci", "Caravaggio"] },
-        { question: "What is the largest ocean on Earth?", options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"] },
-        { question: "What is the speed of light (approximately)?", options: ["300,000 km/s", "150,000 km/s", "450,000 km/s", "100,000 km/s"] },
-        { question: "Which country is home to the kangaroo?", options: ["New Zealand", "South Africa", "Brazil", "Australia"] },
-        { question: "How many bones are in the adult human body?", options: ["196", "206", "216", "186"] },
-        { question: "Which element has the atomic number 1?", options: ["Helium", "Oxygen", "Hydrogen", "Carbon"] },
-        { question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"] },
-        { question: "What is the capital city of Japan?", options: ["Beijing", "Seoul", "Bangkok", "Tokyo"] },
-        { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"] }
+        { question: "Which planet is known as the Red Planet?",        options: ["Venus", "Mars", "Jupiter", "Saturn"],                            correct: "Mars" },
+        { question: "What is the chemical symbol for gold?",           options: ["Go", "Gd", "Au", "Ag"],                                          correct: "Au" },
+        { question: "How many sides does a hexagon have?",             options: ["Five", "Six", "Seven", "Eight"],                                  correct: "Six" },
+        { question: "Who painted the Mona Lisa?",                      options: ["Michelangelo", "Raphael", "Leonardo da Vinci", "Caravaggio"],     correct: "Leonardo da Vinci" },
+        { question: "What is the largest ocean on Earth?",             options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"], correct: "Pacific Ocean" },
+        { question: "What is the speed of light (approximately)?",     options: ["300,000 km/s", "150,000 km/s", "450,000 km/s", "100,000 km/s"],  correct: "300,000 km/s" },
+        { question: "Which country is home to the kangaroo?",          options: ["New Zealand", "South Africa", "Brazil", "Australia"],             correct: "Australia" },
+        { question: "How many bones are in the adult human body?",     options: ["196", "206", "216", "186"],                                       correct: "206" },
+        { question: "Which element has the atomic number 1?",          options: ["Helium", "Oxygen", "Hydrogen", "Carbon"],                         correct: "Hydrogen" },
+        { question: "Who wrote 'Romeo and Juliet'?",                   options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"], correct: "William Shakespeare" },
+        { question: "What is the capital city of Japan?",              options: ["Beijing", "Seoul", "Bangkok", "Tokyo"],                           correct: "Tokyo" },
+        { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"],                              correct: "Diamond" }
       ];
 
       var questions = [];
       var currentIndex = 0;
+      var score = 0;
 
       function showScreen(id) {
         document.getElementById('start-screen').classList.add('hidden');
@@ -213,43 +265,86 @@
       }
 
       function renderQuestion(index) {
-        var q = questions[index];
+        var q     = questions[index];
         var total = questions.length;
-        var num = index + 1;
+        var num   = index + 1;
 
-        document.getElementById('progress-label').textContent = 'Question ' + num + ' of ' + total;
+        document.getElementById('progress-label').textContent   = 'Question ' + num + ' of ' + total;
         document.getElementById('progress-fraction').textContent = num + ' / ' + total;
-        document.getElementById('progress-bar').style.width = ((num / total) * 100) + '%';
-        document.getElementById('question-text').textContent = q.question;
+        document.getElementById('progress-bar').style.width     = ((num / total) * 100) + '%';
+        document.getElementById('question-text').textContent    = q.question;
 
         var grid = document.getElementById('options-grid');
         grid.innerHTML = '';
         q.options.forEach(function(option) {
           var btn = document.createElement('button');
-          btn.className = 'option-btn';
+          btn.className   = 'option-btn';
           btn.textContent = option;
-          btn.onclick = function() { handleAnswer(btn); };
+          btn.onclick     = function() { handleAnswer(btn, option); };
           grid.appendChild(btn);
         });
       }
 
-      function handleAnswer(selected) {
+      function handleAnswer(selected, answer) {
+        var q       = questions[currentIndex];
+        var correct = (answer === q.correct);
+        if (correct) score++;
+
         var allBtns = document.getElementById('options-grid').querySelectorAll('.option-btn');
-        allBtns.forEach(function(b) { b.disabled = true; });
-        selected.classList.add('selected');
+        allBtns.forEach(function(b) {
+          b.disabled = true;
+          if (b.textContent === q.correct) b.classList.add('correct');
+        });
+        if (!correct) selected.classList.add('wrong');
+
         setTimeout(function() {
           currentIndex++;
           if (currentIndex < questions.length) {
             renderQuestion(currentIndex);
           } else {
-            showScreen('end-screen');
+            showResult();
           }
-        }, 380);
+        }, 750);
+      }
+
+      function showResult() {
+        document.getElementById('result-score-number').textContent = score;
+
+        var ring    = document.getElementById('result-ring');
+        var badge   = document.getElementById('result-badge');
+        var title   = document.getElementById('result-title');
+        var message = document.getElementById('result-message');
+
+        ring.className    = 'result-score-ring';
+        badge.className   = 'result-badge';
+
+        if (score === 5) {
+          ring.classList.add('ring-excellent');
+          badge.classList.add('badge-excellent');
+          badge.textContent   = '🏆 Perfect Score';
+          title.textContent   = 'Excellent!';
+          message.textContent = 'Outstanding! You got every single question right. You really know your stuff!';
+        } else if (score >= 3) {
+          ring.classList.add('ring-good');
+          badge.classList.add('badge-good');
+          badge.textContent   = '👍 Good Job';
+          title.textContent   = 'Good Job!';
+          message.textContent = 'Well done! You answered ' + score + ' out of 5 correctly. Keep it up!';
+        } else {
+          ring.classList.add('ring-tryagain');
+          badge.classList.add('badge-tryagain');
+          badge.textContent   = '💪 Keep Going';
+          title.textContent   = 'Try Again!';
+          message.textContent = 'You got ' + score + ' out of 5. Give it another shot — you can do better!';
+        }
+
+        showScreen('end-screen');
       }
 
       function startQuiz() {
-        questions = pickRandom(questionBank, 5);
+        questions    = pickRandom(questionBank, 5);
         currentIndex = 0;
+        score        = 0;
         showScreen('question-screen');
         renderQuestion(0);
       }
