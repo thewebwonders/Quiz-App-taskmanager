@@ -207,11 +207,9 @@
       .yt-avatar {
         width: 46px; height: 46px; flex-shrink: 0;
         border-radius: 50%;
-        background: linear-gradient(135deg, #6366f1, #4f46e5);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.125rem; font-weight: 800; color: #fff;
-        letter-spacing: -0.02em;
-        border: 2px solid rgba(255,255,255,0.15);
+        object-fit: cover;
+        border: 2px solid rgba(255,255,255,0.2);
+        display: block;
       }
       .yt-text { flex: 1; min-width: 0; }
       .yt-name {
@@ -321,7 +319,7 @@
 
       <!-- ── YouTube CTA ── -->
       <div class="yt-banner">
-        <div class="yt-avatar">ET</div>
+        <img class="yt-avatar" src="/yt-logo.png" alt="Expert Tommy" />
         <div class="yt-text">
           <div class="yt-name">Expert Tommy</div>
           <div class="yt-tagline">Watch Premium Lifestyle Contents</div>
