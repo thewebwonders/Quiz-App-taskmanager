@@ -4,9 +4,115 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Expert Tommy Quiz App</title>
-    <meta name="description" content="Test your knowledge with the Expert Tommy Quiz App. A clean, modern quiz experience." />
+    <meta name="description" content="Test your knowledge with the Expert Tommy Quiz App." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-active: #3730a3;
+        --primary-light: #eef2ff;
+        --primary-light-hover: #e0e7ff;
+        --text-heading: #111827;
+        --text-sub: #6b7280;
+        --border: #e5e7eb;
+        --radius: 16px;
+        --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: var(--bg);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        color: var(--text-heading);
+      }
+
+      .quiz-wrapper { width: 100%; max-width: 520px; }
+
+      .quiz-card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 48px 40px;
+        text-align: center;
+      }
+
+      .hidden { display: none !important; }
+
+      .quiz-icon {
+        width: 64px; height: 64px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        border-radius: 18px;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 28px;
+      }
+      .quiz-icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .end-icon { background: linear-gradient(135deg, #10b981, #059669); }
+
+      .quiz-title { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
+      .quiz-subtitle { font-size: 0.9375rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 36px; }
+
+      .quiz-meta { display: flex; justify-content: center; gap: 24px; margin-bottom: 36px; }
+      .quiz-meta-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+      .quiz-meta-value { font-size: 1.25rem; font-weight: 700; }
+      .quiz-meta-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); }
+      .quiz-divider { width: 1px; height: 36px; background: var(--border); align-self: center; }
+
+      .btn-start {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; padding: 14px 28px;
+        background: var(--primary); color: #fff;
+        font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+        border: none; border-radius: 10px; cursor: pointer;
+        transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+        box-shadow: 0 2px 8px rgba(79,70,229,0.35);
+      }
+      .btn-start:hover { background: var(--primary-hover); box-shadow: 0 4px 16px rgba(79,70,229,0.45); }
+      .btn-start:active { background: var(--primary-active); transform: scale(0.99); }
+      .btn-start svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+      .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; text-align: left; }
+      .progress-label { font-size: 0.8125rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+      .progress-fraction { font-size: 0.8125rem; font-weight: 500; color: var(--text-sub); }
+      .progress-track { width: 100%; height: 6px; background: var(--primary-light); border-radius: 999px; overflow: hidden; margin-bottom: 32px; }
+      .progress-bar { height: 100%; background: linear-gradient(90deg, #6366f1, #4f46e5); border-radius: 999px; transition: width 0.35s ease; }
+
+      .question-text { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; margin-bottom: 24px; text-align: left; letter-spacing: -0.01em; }
+
+      .options-grid { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+      .option-btn {
+        width: 100%; padding: 14px 18px;
+        background: var(--primary-light); color: var(--text-heading);
+        font-family: 'Inter', sans-serif; font-size: 0.9375rem; font-weight: 500;
+        border: 1.5px solid transparent; border-radius: 10px;
+        cursor: pointer; text-align: left;
+        transition: background 0.13s, border-color 0.13s, transform 0.1s;
+        line-height: 1.4;
+      }
+      .option-btn:hover:not(:disabled) { background: var(--primary-light-hover); border-color: #a5b4fc; }
+      .option-btn:active:not(:disabled) { transform: scale(0.99); }
+      .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+      .option-btn:disabled { cursor: default; opacity: 0.7; }
+      .option-btn.selected:disabled { opacity: 1; }
+
+      @media (max-width: 480px) {
+        .quiz-card { padding: 32px 20px; }
+        .quiz-title { font-size: 1.5rem; }
+        .question-text { font-size: 1.0625rem; }
+      }
+    </style>
   </head>
   <body>
 
@@ -16,15 +122,10 @@
         <!-- Start Screen -->
         <div id="start-screen">
           <div class="quiz-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z"/>
-              <path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/>
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5" fill="#fff"/><circle cx="12" cy="12" r="9"/></svg>
           </div>
-
-          <h1 class="quiz-title">Expert Tommy<br/>Quiz App</h1>
-          <p class="quiz-subtitle">Challenge yourself and test your knowledge.<br/>Are you ready to begin?</p>
-
+          <h1 class="quiz-title">Expert Tommy<br>Quiz App</h1>
+          <p class="quiz-subtitle">Challenge yourself and test your knowledge.<br>Are you ready to begin?</p>
           <div class="quiz-meta">
             <div class="quiz-meta-item">
               <span class="quiz-meta-value">5</span>
@@ -37,56 +138,125 @@
             </div>
             <div class="quiz-divider"></div>
             <div class="quiz-meta-item">
-              <span class="quiz-meta-value">1</span>
-              <span class="quiz-meta-label">Attempt</span>
+              <span class="quiz-meta-value">12</span>
+              <span class="quiz-meta-label">Question pool</span>
             </div>
           </div>
-
-          <button id="start-btn" class="btn-start">
+          <button class="btn-start" onclick="startQuiz()">
             Start Quiz
-            <svg viewBox="0 0 24 24">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
 
         <!-- Question Screen -->
-        <div id="question-screen" class="hidden" style="display:none">
+        <div id="question-screen" class="hidden">
           <div class="progress-header">
             <span class="progress-label" id="progress-label">Question 1 of 5</span>
             <span class="progress-fraction" id="progress-fraction">1 / 5</span>
           </div>
           <div class="progress-track">
-            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-bar" id="progress-bar" style="width:20%"></div>
           </div>
-
           <p class="question-text" id="question-text"></p>
-
           <div class="options-grid" id="options-grid"></div>
         </div>
 
         <!-- End Screen -->
-        <div id="end-screen" class="hidden" style="display:none">
+        <div id="end-screen" class="hidden">
           <div class="quiz-icon end-icon">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h2 class="quiz-title" style="font-size:1.5rem;">Quiz Complete!</h2>
-          <p class="quiz-subtitle" style="margin-bottom:32px;">You answered all 5 questions.</p>
-          <button id="restart-btn" class="btn-start">
+          <h2 class="quiz-title" style="font-size:1.5rem">Quiz Complete!</h2>
+          <p class="quiz-subtitle" style="margin-bottom:32px">You answered all 5 questions.</p>
+          <button class="btn-start" onclick="restartQuiz()">
             Play Again
-            <svg viewBox="0 0 24 24">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
-            </svg>
+            <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
           </button>
         </div>
 
       </div>
     </div>
 
-    <script type="module" src="/script.js"></script>
+    <script>
+      var questionBank = [
+        { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Saturn"] },
+        { question: "What is the chemical symbol for gold?", options: ["Go", "Gd", "Au", "Ag"] },
+        { question: "How many sides does a hexagon have?", options: ["Five", "Six", "Seven", "Eight"] },
+        { question: "Who painted the Mona Lisa?", options: ["Michelangelo", "Raphael", "Leonardo da Vinci", "Caravaggio"] },
+        { question: "What is the largest ocean on Earth?", options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"] },
+        { question: "What is the speed of light (approximately)?", options: ["300,000 km/s", "150,000 km/s", "450,000 km/s", "100,000 km/s"] },
+        { question: "Which country is home to the kangaroo?", options: ["New Zealand", "South Africa", "Brazil", "Australia"] },
+        { question: "How many bones are in the adult human body?", options: ["196", "206", "216", "186"] },
+        { question: "Which element has the atomic number 1?", options: ["Helium", "Oxygen", "Hydrogen", "Carbon"] },
+        { question: "Who wrote 'Romeo and Juliet'?", options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"] },
+        { question: "What is the capital city of Japan?", options: ["Beijing", "Seoul", "Bangkok", "Tokyo"] },
+        { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"] }
+      ];
+
+      var questions = [];
+      var currentIndex = 0;
+
+      function showScreen(id) {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('question-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function pickRandom(arr, n) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy.slice(0, n);
+      }
+
+      function renderQuestion(index) {
+        var q = questions[index];
+        var total = questions.length;
+        var num = index + 1;
+
+        document.getElementById('progress-label').textContent = 'Question ' + num + ' of ' + total;
+        document.getElementById('progress-fraction').textContent = num + ' / ' + total;
+        document.getElementById('progress-bar').style.width = ((num / total) * 100) + '%';
+        document.getElementById('question-text').textContent = q.question;
+
+        var grid = document.getElementById('options-grid');
+        grid.innerHTML = '';
+        q.options.forEach(function(option) {
+          var btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = option;
+          btn.onclick = function() { handleAnswer(btn); };
+          grid.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(selected) {
+        var allBtns = document.getElementById('options-grid').querySelectorAll('.option-btn');
+        allBtns.forEach(function(b) { b.disabled = true; });
+        selected.classList.add('selected');
+        setTimeout(function() {
+          currentIndex++;
+          if (currentIndex < questions.length) {
+            renderQuestion(currentIndex);
+          } else {
+            showScreen('end-screen');
+          }
+        }, 380);
+      }
+
+      function startQuiz() {
+        questions = pickRandom(questionBank, 5);
+        currentIndex = 0;
+        showScreen('question-screen');
+        renderQuestion(0);
+      }
+
+      function restartQuiz() {
+        showScreen('start-screen');
+      }
+    </script>
   </body>
 </html>
