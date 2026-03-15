@@ -8,26 +8,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+      /* ── Reset ── */
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+      /* ── Design tokens ── */
       :root {
-        --primary: #4f46e5;
-        --primary-hover: #4338ca;
-        --primary-active: #3730a3;
-        --primary-light: #eef2ff;
-        --primary-light-hover: #e0e7ff;
-        --text-heading: #111827;
-        --text-sub: #6b7280;
-        --border: #e5e7eb;
-        --card-radius: 20px;
-        --yt-red: #ff0000;
-        --yt-red-hover: #cc0000;
+        --primary:            #4f46e5;
+        --primary-hover:      #4338ca;
+        --primary-active:     #3730a3;
+        --primary-light:      #eef2ff;
+        --primary-light-hover:#e0e7ff;
+        --text-heading:       #111827;
+        --text-sub:           #6b7280;
+        --border:             #e5e7eb;
+        --card-radius:        20px;
+        --yt-red:             #ff0000;
+        --yt-red-hover:       #cc0000;
       }
 
       html, body { height: 100%; }
 
+      /* ── Page layout ── */
       body {
         font-family: 'Inter', sans-serif;
         min-height: 100vh;
@@ -40,33 +43,21 @@
         color: var(--text-heading);
       }
 
-      /* ── Page brand header ── */
-      .page-header {
-        width: 100%;
-        max-width: 500px;
-        text-align: center;
-        margin-bottom: 20px;
-      }
-      .page-brand {
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: rgba(255,255,255,0.55);
-      }
+      /* ── Page brand label ── */
+      .page-header { width: 100%; max-width: 500px; text-align: center; margin-bottom: 20px; }
+      .page-brand  { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
 
       /* ── Card ── */
       .quiz-card {
-        width: 100%;
-        max-width: 500px;
+        width: 100%; max-width: 500px;
         background: #ffffff;
         border-radius: var(--card-radius);
         box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.2);
         overflow: hidden;
       }
-
       .card-body { padding: 36px 32px 32px; }
 
+      /* ── Utility ── */
       .hidden { display: none !important; }
 
       /* ── Quiz icon ── */
@@ -79,41 +70,18 @@
         box-shadow: 0 6px 20px rgba(79,70,229,0.4);
       }
       .quiz-icon svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-      .icon-excellent { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 6px 20px rgba(245,158,11,0.4); }
-      .icon-good      { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 20px rgba(16,185,129,0.4); }
-      .icon-tryagain  { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 20px rgba(239,68,68,0.4); }
 
       /* ── Start screen ── */
-      .quiz-title {
-        font-size: clamp(1.5rem, 5vw, 1.875rem);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.2;
-        margin-bottom: 10px;
-        color: var(--text-heading);
-      }
-      .quiz-subtitle {
-        font-size: 0.9375rem;
-        color: var(--text-sub);
-        line-height: 1.6;
-        margin-bottom: 28px;
-      }
+      .quiz-title    { font-size: clamp(1.5rem, 5vw, 1.875rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px; }
+      .quiz-subtitle { font-size: 0.9375rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 28px; }
 
-      .quiz-meta {
-        display: flex;
-        justify-content: center;
-        gap: 0;
-        margin-bottom: 28px;
-        background: var(--primary-light);
-        border-radius: 12px;
-        padding: 16px 8px;
-      }
-      .quiz-meta-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+      .quiz-meta       { display: flex; justify-content: center; background: var(--primary-light); border-radius: 12px; padding: 16px 8px; margin-bottom: 28px; }
+      .quiz-meta-item  { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
       .quiz-meta-value { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
       .quiz-meta-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-sub); }
-      .quiz-divider { width: 1px; background: var(--border); align-self: stretch; margin: 4px 0; }
+      .quiz-divider    { width: 1px; background: var(--border); align-self: stretch; margin: 4px 0; }
 
-      /* ── Buttons ── */
+      /* ── Primary button ── */
       .btn-primary {
         display: flex; align-items: center; justify-content: center; gap: 8px;
         width: 100%; min-height: 52px; padding: 14px 24px;
@@ -126,27 +94,20 @@
         touch-action: manipulation;
       }
       .btn-primary:hover  { background: var(--primary-hover); box-shadow: 0 6px 20px rgba(79,70,229,0.5); }
-      .btn-primary:active { background: var(--primary-active); transform: scale(0.98); box-shadow: 0 2px 8px rgba(79,70,229,0.3); }
-      .btn-primary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+      .btn-primary:active { background: var(--primary-active); transform: scale(0.98); }
+      .btn-primary svg    { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-      /* ── Progress ── */
-      .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-      .progress-label   { font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; }
+      /* ── Progress bar ── */
+      .progress-header   { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+      .progress-label    { font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; }
       .progress-fraction { font-size: 0.8rem; font-weight: 600; color: var(--text-sub); }
-      .progress-track { width: 100%; height: 7px; background: var(--primary-light); border-radius: 999px; overflow: hidden; margin-bottom: 28px; }
-      .progress-bar   { height: 100%; background: linear-gradient(90deg, #818cf8, #4f46e5); border-radius: 999px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
+      .progress-track    { width: 100%; height: 7px; background: var(--primary-light); border-radius: 999px; overflow: hidden; margin-bottom: 28px; }
+      .progress-bar      { height: 100%; background: linear-gradient(90deg, #818cf8, #4f46e5); border-radius: 999px; transition: width 0.4s cubic-bezier(.4,0,.2,1); }
 
       /* ── Question ── */
-      .question-text {
-        font-size: clamp(1rem, 4vw, 1.125rem);
-        font-weight: 700;
-        line-height: 1.55;
-        margin-bottom: 20px;
-        color: var(--text-heading);
-        letter-spacing: -0.01em;
-      }
+      .question-text { font-size: clamp(1rem, 4vw, 1.125rem); font-weight: 700; line-height: 1.55; margin-bottom: 20px; letter-spacing: -0.01em; }
 
-      /* ── Options ── */
+      /* ── Answer options ── */
       .options-grid { display: flex; flex-direction: column; gap: 10px; }
       .option-btn {
         width: 100%; min-height: 52px; padding: 14px 16px;
@@ -160,16 +121,16 @@
       }
       .option-btn:hover:not(:disabled)  { background: var(--primary-light-hover); border-color: #a5b4fc; }
       .option-btn:active:not(:disabled) { transform: scale(0.985); }
-      .option-btn.correct  { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 600; }
-      .option-btn.wrong    { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-      .option-btn:disabled { cursor: default; opacity: 0.8; }
+      /* Feedback states */
+      .option-btn.correct          { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 600; }
+      .option-btn.wrong            { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+      .option-btn:disabled         { cursor: default; opacity: 0.8; }
       .option-btn.correct:disabled,
-      .option-btn.wrong:disabled { opacity: 1; }
+      .option-btn.wrong:disabled   { opacity: 1; }
 
-      /* ── Result screen ── */
+      /* ── Result score ring ── */
       .result-score-ring {
-        width: 100px; height: 100px;
-        border-radius: 50%;
+        width: 100px; height: 100px; border-radius: 50%;
         border: 5px solid;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         margin: 0 auto 20px;
@@ -184,24 +145,20 @@
       .ring-tryagain  .result-score-number { color: #dc2626; }
       .result-score-total { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); margin-top: 2px; }
 
-      .result-badge {
-        display: inline-block; padding: 4px 14px;
-        border-radius: 999px; font-size: 0.8125rem; font-weight: 600; margin-bottom: 14px;
-      }
-      .badge-excellent { background: #fef3c7; color: #92400e; }
-      .badge-good      { background: #d1fae5; color: #065f46; }
-      .badge-tryagain  { background: #fee2e2; color: #991b1b; }
+      /* ── Result badge ── */
+      .result-badge          { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; margin-bottom: 14px; }
+      .badge-excellent       { background: #fef3c7; color: #92400e; }
+      .badge-good            { background: #d1fae5; color: #065f46; }
+      .badge-tryagain        { background: #fee2e2; color: #991b1b; }
 
       .result-title   { font-size: clamp(1.25rem, 5vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
       .result-message { font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 28px; }
 
-      /* ── YouTube CTA ── */
+      /* ── YouTube CTA banner ── */
       .yt-banner {
         background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
         padding: 22px 32px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
+        display: flex; align-items: center; gap: 16px;
         border-top: 1px solid rgba(255,255,255,0.06);
       }
       .yt-avatar {
@@ -212,11 +169,8 @@
         display: block;
         padding: 2px 4px;
       }
-      .yt-text { flex: 1; min-width: 0; }
-      .yt-name {
-        font-size: 0.875rem; font-weight: 700; color: #ffffff; line-height: 1.2;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
+      .yt-text    { flex: 1; min-width: 0; }
+      .yt-name    { font-size: 0.875rem; font-weight: 700; color: #ffffff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .yt-tagline { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
       .btn-subscribe {
         display: flex; align-items: center; gap: 7px; flex-shrink: 0;
@@ -231,22 +185,21 @@
       }
       .btn-subscribe:hover  { background: var(--yt-red-hover); }
       .btn-subscribe:active { transform: scale(0.97); }
-      .btn-subscribe svg { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+      .btn-subscribe svg    { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
 
-      /* ── Responsive ── */
+      /* ── Responsive breakpoints ── */
       @media (max-width: 420px) {
-        body { padding: 16px 12px 24px; justify-content: flex-start; padding-top: 32px; }
-        .card-body { padding: 28px 20px 24px; }
-        .yt-banner { padding: 18px 20px; gap: 12px; }
-        .yt-name { font-size: 0.8125rem; }
+        body        { padding: 16px 12px 24px; justify-content: flex-start; padding-top: 32px; }
+        .card-body  { padding: 28px 20px 24px; }
+        .yt-banner  { padding: 18px 20px; gap: 12px; }
+        .yt-name    { font-size: 0.8125rem; }
         .btn-subscribe { padding: 9px 13px; font-size: 0.75rem; }
-        .quiz-meta { padding: 14px 4px; }
+        .quiz-meta  { padding: 14px 4px; }
         .quiz-meta-label { font-size: 0.625rem; }
       }
-
       @media (max-width: 340px) {
         .yt-tagline { display: none; }
-        .yt-avatar  { width: 38px; height: 38px; font-size: 1rem; }
+        .yt-avatar  { width: 68px; height: 36px; }
       }
     </style>
   </head>
@@ -259,7 +212,7 @@
     <div class="quiz-card">
       <div class="card-body">
 
-        <!-- ── Start Screen ── -->
+        <!-- ════ Start Screen ════ -->
         <div id="start-screen">
           <div class="quiz-icon">
             <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5" fill="#fff"/><circle cx="12" cy="12" r="9"/></svg>
@@ -282,26 +235,26 @@
               <span class="quiz-meta-label">Question pool</span>
             </div>
           </div>
-          <button class="btn-primary" onclick="startQuiz()">
+          <button id="btn-start" class="btn-primary">
             Start Quiz
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
 
-        <!-- ── Question Screen ── -->
+        <!-- ════ Question Screen ════ -->
         <div id="question-screen" class="hidden">
           <div class="progress-header">
-            <span class="progress-label" id="progress-label">Question 1 of 5</span>
-            <span class="progress-fraction" id="progress-fraction">1 / 5</span>
+            <span id="progress-label" class="progress-label">Question 1 of 5</span>
+            <span id="progress-fraction" class="progress-fraction">1 / 5</span>
           </div>
           <div class="progress-track">
-            <div class="progress-bar" id="progress-bar" style="width:20%"></div>
+            <div id="progress-bar" class="progress-bar" style="width:20%"></div>
           </div>
-          <p class="question-text" id="question-text"></p>
-          <div class="options-grid" id="options-grid"></div>
+          <p id="question-text" class="question-text"></p>
+          <div id="options-grid" class="options-grid"></div>
         </div>
 
-        <!-- ── Result Screen ── -->
+        <!-- ════ Result Screen ════ -->
         <div id="end-screen" class="hidden" style="text-align:center">
           <div id="result-ring" class="result-score-ring">
             <span id="result-score-number" class="result-score-number">0</span>
@@ -310,7 +263,7 @@
           <span id="result-badge" class="result-badge"></span>
           <h2 id="result-title" class="result-title"></h2>
           <p id="result-message" class="result-message"></p>
-          <button class="btn-primary" onclick="restartQuiz()">
+          <button id="btn-restart" class="btn-primary">
             Play Again
             <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
           </button>
@@ -318,24 +271,33 @@
 
       </div>
 
-      <!-- ── YouTube CTA ── -->
+      <!-- ════ YouTube CTA ════ -->
       <div class="yt-banner">
-        <img class="yt-avatar" src="/yt-logo.jpg" alt="Expert Tommy" />
+        <img class="yt-avatar" src="/yt-logo.jpg" alt="Expert Tommy logo" />
         <div class="yt-text">
           <div class="yt-name">Expert Tommy</div>
           <div class="yt-tagline">Watch Premium Lifestyle Contents</div>
         </div>
-        <a class="btn-subscribe" href="https://youtube.com/@experttommy" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
-          </svg>
+        <a class="btn-subscribe" href="https://youtube.com/@experttommy" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805z"/><polygon points="9.609,15.601 15.873,12.01 9.609,8.408" fill="#fff"/></svg>
           Subscribe
         </a>
       </div>
     </div>
 
     <script>
-      var questionBank = [
+      /* ════════════════════════════════════════════════
+         Expert Tommy Quiz App
+         ════════════════════════════════════════════════ */
+
+      /* ── 1. Configuration ───────────────────────────── */
+      const CONFIG = {
+        questionsPerRound: 5,   // how many questions to pick per game
+        feedbackDelay:     750, // ms to show correct/wrong colours before advancing
+      };
+
+      /* ── 2. Question Bank ───────────────────────────── */
+      const QUESTION_BANK = [
         { question: "Which planet is known as the Red Planet?",        options: ["Venus", "Mars", "Jupiter", "Saturn"],                             correct: "Mars" },
         { question: "What is the chemical symbol for gold?",           options: ["Go", "Gd", "Au", "Ag"],                                           correct: "Au" },
         { question: "How many sides does a hexagon have?",             options: ["Five", "Six", "Seven", "Eight"],                                   correct: "Six" },
@@ -347,93 +309,167 @@
         { question: "Which element has the atomic number 1?",          options: ["Helium", "Oxygen", "Hydrogen", "Carbon"],                          correct: "Hydrogen" },
         { question: "Who wrote 'Romeo and Juliet'?",                   options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"], correct: "William Shakespeare" },
         { question: "What is the capital city of Japan?",              options: ["Beijing", "Seoul", "Bangkok", "Tokyo"],                            correct: "Tokyo" },
-        { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"],                               correct: "Diamond" }
+        { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"],                               correct: "Diamond" },
       ];
 
-      var questions = [], currentIndex = 0, score = 0;
+      /* ── 3. Result tiers (evaluated highest → lowest) ─ */
+      const RESULT_TIERS = [
+        {
+          minScore:   5,
+          ringClass:  'ring-excellent',
+          badgeClass: 'badge-excellent',
+          badge:      '🏆 Perfect Score',
+          title:      'Excellent!',
+          getMessage: ()      => 'Outstanding! You aced every single question. You truly know your stuff!',
+        },
+        {
+          minScore:   3,
+          ringClass:  'ring-good',
+          badgeClass: 'badge-good',
+          badge:      '👍 Good Job',
+          title:      'Good Job!',
+          getMessage: (score) => `Well done! You got ${score} out of 5 correct. Keep sharpening those skills!`,
+        },
+        {
+          minScore:   0,
+          ringClass:  'ring-tryagain',
+          badgeClass: 'badge-tryagain',
+          badge:      '💪 Keep Going',
+          title:      'Try Again!',
+          getMessage: (score) => `You scored ${score} out of 5. Don't give up — try again and beat your score!`,
+        },
+      ];
 
-      function showScreen(id) {
-        ['start-screen','question-screen','end-screen'].forEach(function(s) {
-          document.getElementById(s).classList.add('hidden');
-        });
-        document.getElementById(id).classList.remove('hidden');
+      /* ── 4. Game state ──────────────────────────────── */
+      const state = {
+        questions:    [],  // shuffled subset for the current round
+        currentIndex: 0,   // which question is active
+        score:        0,   // number of correct answers
+      };
+
+      /* ── 5. Cached DOM references ───────────────────── */
+      const screens = {
+        start:    document.getElementById('start-screen'),
+        question: document.getElementById('question-screen'),
+        end:      document.getElementById('end-screen'),
+      };
+      const el = {
+        progressLabel:    document.getElementById('progress-label'),
+        progressFraction: document.getElementById('progress-fraction'),
+        progressBar:      document.getElementById('progress-bar'),
+        questionText:     document.getElementById('question-text'),
+        optionsGrid:      document.getElementById('options-grid'),
+        resultRing:       document.getElementById('result-ring'),
+        resultBadge:      document.getElementById('result-badge'),
+        resultTitle:      document.getElementById('result-title'),
+        resultMessage:    document.getElementById('result-message'),
+        resultScore:      document.getElementById('result-score-number'),
+      };
+
+      /* ── 6. Utility helpers ─────────────────────────── */
+
+      /** Hide all screens then reveal the requested one. */
+      function showScreen(name) {
+        Object.values(screens).forEach(s => s.classList.add('hidden'));
+        screens[name].classList.remove('hidden');
       }
 
-      function pickRandom(arr, n) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+      /** Return a new array with elements in random order (Fisher-Yates). */
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
-        return copy.slice(0, n);
+        return copy;
       }
 
+      /* ── 7. Quiz flow ───────────────────────────────── */
+
+      /** Populate the question screen for the given index. */
       function renderQuestion(index) {
-        var q = questions[index], total = questions.length, num = index + 1;
-        document.getElementById('progress-label').textContent    = 'Question ' + num + ' of ' + total;
-        document.getElementById('progress-fraction').textContent = num + ' / ' + total;
-        document.getElementById('progress-bar').style.width      = ((num / total) * 100) + '%';
-        document.getElementById('question-text').textContent     = q.question;
+        const { question, options } = state.questions[index];
+        const total = state.questions.length;
+        const num   = index + 1;
 
-        var grid = document.getElementById('options-grid');
-        grid.innerHTML = '';
-        q.options.forEach(function(opt) {
-          var btn = document.createElement('button');
-          btn.className = 'option-btn';
+        /* Update progress indicators */
+        el.progressLabel.textContent    = `Question ${num} of ${total}`;
+        el.progressFraction.textContent = `${num} / ${total}`;
+        el.progressBar.style.width      = `${(num / total) * 100}%`;
+        el.questionText.textContent     = question;
+
+        /* Build option buttons */
+        el.optionsGrid.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className   = 'option-btn';
           btn.textContent = opt;
-          btn.onclick = function() { handleAnswer(btn, opt); };
-          grid.appendChild(btn);
+          btn.addEventListener('click', () => handleAnswer(btn, opt));
+          el.optionsGrid.appendChild(btn);
         });
       }
 
+      /** Handle an option click: score, give feedback, then advance. */
       function handleAnswer(selected, answer) {
-        var q = questions[currentIndex];
-        if (answer === q.correct) score++;
-        document.getElementById('options-grid').querySelectorAll('.option-btn').forEach(function(b) {
-          b.disabled = true;
-          if (b.textContent === q.correct) b.classList.add('correct');
+        const q         = state.questions[state.currentIndex];
+        const isCorrect = answer === q.correct;
+
+        if (isCorrect) state.score++;
+
+        /* Lock all options and reveal the correct answer */
+        el.optionsGrid.querySelectorAll('.option-btn').forEach(btn => {
+          btn.disabled = true;
+          if (btn.textContent === q.correct) btn.classList.add('correct');
         });
-        if (answer !== q.correct) selected.classList.add('wrong');
-        setTimeout(function() {
-          currentIndex++;
-          if (currentIndex < questions.length) renderQuestion(currentIndex);
-          else showResult();
-        }, 750);
+
+        /* Mark the chosen button red if it was wrong */
+        if (!isCorrect) selected.classList.add('wrong');
+
+        /* Advance after the feedback delay */
+        setTimeout(() => {
+          state.currentIndex++;
+          if (state.currentIndex < state.questions.length) {
+            renderQuestion(state.currentIndex);
+          } else {
+            showResult();
+          }
+        }, CONFIG.feedbackDelay);
       }
 
+      /** Display the result screen with score and performance tier. */
       function showResult() {
-        document.getElementById('result-score-number').textContent = score;
-        var ring  = document.getElementById('result-ring');
-        var badge = document.getElementById('result-badge');
-        ring.className  = 'result-score-ring';
-        badge.className = 'result-badge';
-        if (score === 5) {
-          ring.classList.add('ring-excellent'); badge.classList.add('badge-excellent');
-          badge.textContent = '🏆 Perfect Score';
-          document.getElementById('result-title').textContent   = 'Excellent!';
-          document.getElementById('result-message').textContent = 'Outstanding! You aced every single question. You truly know your stuff!';
-        } else if (score >= 3) {
-          ring.classList.add('ring-good'); badge.classList.add('badge-good');
-          badge.textContent = '👍 Good Job';
-          document.getElementById('result-title').textContent   = 'Good Job!';
-          document.getElementById('result-message').textContent = 'Well done! You got ' + score + ' out of 5 correct. Keep sharpening those skills!';
-        } else {
-          ring.classList.add('ring-tryagain'); badge.classList.add('badge-tryagain');
-          badge.textContent = '💪 Keep Going';
-          document.getElementById('result-title').textContent   = 'Try Again!';
-          document.getElementById('result-message').textContent = 'You scored ' + score + ' out of 5. Don\'t give up — try again and beat your score!';
-        }
-        showScreen('end-screen');
+        const { score } = state;
+        const tier = RESULT_TIERS.find(t => score >= t.minScore);
+
+        el.resultScore.textContent   = score;
+        el.resultRing.className      = `result-score-ring ${tier.ringClass}`;
+        el.resultBadge.className     = `result-badge ${tier.badgeClass}`;
+        el.resultBadge.textContent   = tier.badge;
+        el.resultTitle.textContent   = tier.title;
+        el.resultMessage.textContent = tier.getMessage(score);
+
+        showScreen('end');
       }
 
+      /* ── 8. Entry points ────────────────────────────── */
+
+      /** Begin a new round: pick questions, reset state, show first question. */
       function startQuiz() {
-        questions = pickRandom(questionBank, 5);
-        currentIndex = 0; score = 0;
-        showScreen('question-screen');
+        state.questions    = shuffle(QUESTION_BANK).slice(0, CONFIG.questionsPerRound);
+        state.currentIndex = 0;
+        state.score        = 0;
+        showScreen('question');
         renderQuestion(0);
       }
 
-      function restartQuiz() { showScreen('start-screen'); }
+      /** Return to the start screen. */
+      function restartQuiz() {
+        showScreen('start');
+      }
+
+      /* ── 9. Event listeners (no inline onclick attrs) ─ */
+      document.getElementById('btn-start').addEventListener('click', startQuiz);
+      document.getElementById('btn-restart').addEventListener('click', restartQuiz);
     </script>
   </body>
 </html>
