@@ -34,10 +34,10 @@ const questionText   = document.getElementById('question-text');
 const optionsGrid    = document.getElementById('options-grid');
 
 function showScreen(screen) {
-  startScreen.classList.add('hidden');
-  questionScreen.classList.add('hidden');
-  endScreen.classList.add('hidden');
-  screen.classList.remove('hidden');
+  [startScreen, questionScreen, endScreen].forEach(function (s) {
+    s.style.display = 'none';
+  });
+  screen.style.display = 'block';
 }
 
 function renderQuestion(index) {
