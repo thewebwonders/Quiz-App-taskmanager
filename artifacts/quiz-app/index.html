@@ -9,23 +9,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Supabase JS (UMD — exposes window.supabase) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <style>
       /* ── Reset ── */
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
       /* ── Design tokens ── */
       :root {
-        --primary:            #4f46e5;
-        --primary-hover:      #4338ca;
-        --primary-active:     #3730a3;
-        --primary-light:      #eef2ff;
-        --primary-light-hover:#e0e7ff;
-        --text-heading:       #111827;
-        --text-sub:           #6b7280;
-        --border:             #e5e7eb;
-        --card-radius:        20px;
-        --yt-red:             #ff0000;
-        --yt-red-hover:       #cc0000;
+        --primary:             #4f46e5;
+        --primary-hover:       #4338ca;
+        --primary-active:      #3730a3;
+        --primary-light:       #eef2ff;
+        --primary-light-hover: #e0e7ff;
+        --text-heading:        #111827;
+        --text-sub:            #6b7280;
+        --border:              #e5e7eb;
+        --card-radius:         20px;
+        --yt-red:              #ff0000;
+        --yt-red-hover:        #cc0000;
+        --error:               #ef4444;
+        --error-bg:            #fef2f2;
+        --error-border:        #fecaca;
+        --success:             #10b981;
       }
 
       html, body { height: 100%; }
@@ -71,9 +77,67 @@
       }
       .quiz-icon svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+      /* ── Auth screen ── */
+      .auth-title    { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; text-align: center; margin-bottom: 6px; }
+      .auth-subtitle { font-size: 0.9rem; color: var(--text-sub); text-align: center; margin-bottom: 28px; }
+
+      .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .form-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-heading); }
+      .form-input {
+        width: 100%; min-height: 48px; padding: 12px 14px;
+        font-family: 'Inter', sans-serif; font-size: 0.9375rem;
+        border: 1.5px solid var(--border); border-radius: 10px;
+        color: var(--text-heading); background: #fafafa;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .form-input:focus   { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+      .form-input::placeholder { color: #9ca3af; }
+
+      /* Error / info banners */
+      .auth-error, .auth-info {
+        display: flex; align-items: flex-start; gap: 8px;
+        padding: 10px 14px; border-radius: 8px;
+        font-size: 0.8125rem; font-weight: 500; line-height: 1.4;
+        margin-bottom: 16px;
+      }
+      .auth-error { background: var(--error-bg); border: 1px solid var(--error-border); color: #991b1b; }
+      .auth-info  { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+      .auth-error svg, .auth-info svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+
+      .auth-toggle {
+        text-align: center; margin-top: 20px;
+        font-size: 0.875rem; color: var(--text-sub);
+      }
+      .auth-toggle button {
+        background: none; border: none; cursor: pointer;
+        color: var(--primary); font-weight: 600; font-size: 0.875rem;
+        font-family: 'Inter', sans-serif; padding: 0;
+        text-decoration: underline; text-underline-offset: 2px;
+      }
+      .auth-toggle button:hover { color: var(--primary-hover); }
+
       /* ── Start screen ── */
       .quiz-title    { font-size: clamp(1.5rem, 5vw, 1.875rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 10px; }
       .quiz-subtitle { font-size: 0.9375rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 28px; }
+
+      /* Logged-in user pill */
+      .user-pill {
+        display: flex; align-items: center; justify-content: space-between;
+        background: var(--primary-light); border-radius: 10px;
+        padding: 10px 14px; margin-bottom: 20px; gap: 10px;
+      }
+      .user-email { font-size: 0.8125rem; font-weight: 500; color: var(--primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .btn-logout {
+        background: none; border: 1.5px solid #c7d2fe; border-radius: 6px;
+        padding: 4px 10px; font-family: 'Inter', sans-serif;
+        font-size: 0.75rem; font-weight: 600; color: var(--primary);
+        cursor: pointer; white-space: nowrap; flex-shrink: 0;
+        transition: background 0.15s, color 0.15s;
+        touch-action: manipulation;
+      }
+      .btn-logout:hover { background: #c7d2fe; color: var(--primary-active); }
 
       .quiz-meta       { display: flex; justify-content: center; background: var(--primary-light); border-radius: 12px; padding: 16px 8px; margin-bottom: 28px; }
       .quiz-meta-item  { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
@@ -88,14 +152,23 @@
         background: var(--primary); color: #fff;
         font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
         border: none; border-radius: 12px; cursor: pointer;
-        transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+        transition: background 0.15s, box-shadow 0.15s, transform 0.1s, opacity 0.15s;
         box-shadow: 0 4px 14px rgba(79,70,229,0.45);
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
       }
-      .btn-primary:hover  { background: var(--primary-hover); box-shadow: 0 6px 20px rgba(79,70,229,0.5); }
-      .btn-primary:active { background: var(--primary-active); transform: scale(0.98); }
-      .btn-primary svg    { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+      .btn-primary:hover   { background: var(--primary-hover); box-shadow: 0 6px 20px rgba(79,70,229,0.5); }
+      .btn-primary:active  { background: var(--primary-active); transform: scale(0.98); }
+      .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+      .btn-primary svg     { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+      /* Loading spinner inside button */
+      .spinner {
+        width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.35);
+        border-top-color: #fff; border-radius: 50%;
+        animation: spin 0.7s linear infinite; flex-shrink: 0;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
 
       /* ── Progress bar ── */
       .progress-header   { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -121,12 +194,11 @@
       }
       .option-btn:hover:not(:disabled)  { background: var(--primary-light-hover); border-color: #a5b4fc; }
       .option-btn:active:not(:disabled) { transform: scale(0.985); }
-      /* Feedback states */
-      .option-btn.correct          { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 600; }
-      .option-btn.wrong            { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-      .option-btn:disabled         { cursor: default; opacity: 0.8; }
+      .option-btn.correct               { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 600; }
+      .option-btn.wrong                 { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+      .option-btn:disabled              { cursor: default; opacity: 0.8; }
       .option-btn.correct:disabled,
-      .option-btn.wrong:disabled   { opacity: 1; }
+      .option-btn.wrong:disabled        { opacity: 1; }
 
       /* ── Result score ring ── */
       .result-score-ring {
@@ -145,7 +217,6 @@
       .ring-tryagain  .result-score-number { color: #dc2626; }
       .result-score-total { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-sub); margin-top: 2px; }
 
-      /* ── Result badge ── */
       .result-badge          { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; margin-bottom: 14px; }
       .badge-excellent       { background: #fef3c7; color: #92400e; }
       .badge-good            { background: #d1fae5; color: #065f46; }
@@ -163,11 +234,8 @@
       }
       .yt-avatar {
         width: 88px; height: 44px; flex-shrink: 0;
-        border-radius: 8px;
-        object-fit: contain;
-        background: #ffffff;
-        display: block;
-        padding: 2px 4px;
+        border-radius: 8px; object-fit: contain;
+        background: #ffffff; display: block; padding: 2px 4px;
       }
       .yt-text    { flex: 1; min-width: 0; }
       .yt-name    { font-size: 0.875rem; font-weight: 700; color: #ffffff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -179,22 +247,20 @@
         font-family: 'Inter', sans-serif; font-size: 0.8125rem; font-weight: 700;
         border: none; border-radius: 999px; cursor: pointer; text-decoration: none;
         transition: background 0.15s, transform 0.1s;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent; touch-action: manipulation; white-space: nowrap;
       }
       .btn-subscribe:hover  { background: var(--yt-red-hover); }
       .btn-subscribe:active { transform: scale(0.97); }
       .btn-subscribe svg    { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
 
-      /* ── Responsive breakpoints ── */
+      /* ── Responsive ── */
       @media (max-width: 420px) {
-        body        { padding: 16px 12px 24px; justify-content: flex-start; padding-top: 32px; }
-        .card-body  { padding: 28px 20px 24px; }
-        .yt-banner  { padding: 18px 20px; gap: 12px; }
-        .yt-name    { font-size: 0.8125rem; }
+        body           { padding: 16px 12px 24px; justify-content: flex-start; padding-top: 32px; }
+        .card-body     { padding: 28px 20px 24px; }
+        .yt-banner     { padding: 18px 20px; gap: 12px; }
+        .yt-name       { font-size: 0.8125rem; }
         .btn-subscribe { padding: 9px 13px; font-size: 0.75rem; }
-        .quiz-meta  { padding: 14px 4px; }
+        .quiz-meta     { padding: 14px 4px; }
         .quiz-meta-label { font-size: 0.625rem; }
       }
       @media (max-width: 340px) {
@@ -212,8 +278,53 @@
     <div class="quiz-card">
       <div class="card-body">
 
+        <!-- ════ Auth Screen ════ -->
+        <div id="auth-screen">
+          <div class="quiz-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h1 class="auth-title" id="auth-title">Welcome back</h1>
+          <p class="auth-subtitle" id="auth-subtitle">Sign in to start the quiz</p>
+
+          <!-- Error / success banners -->
+          <div id="auth-error" class="auth-error hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="auth-error-text"></span>
+          </div>
+          <div id="auth-info" class="auth-info hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="auth-info-text"></span>
+          </div>
+
+          <form id="auth-form" onsubmit="return false">
+          <div class="form-group">
+            <label class="form-label" for="auth-email">Email address</label>
+            <input id="auth-email" class="form-input" type="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="auth-password">Password</label>
+            <input id="auth-password" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+
+          <button id="btn-auth" class="btn-primary" type="submit">
+            <span id="btn-auth-label">Sign In</span>
+          </button>
+
+          </form>
+          <div class="auth-toggle">
+            <span id="auth-toggle-text">Don't have an account?</span>
+            <button id="btn-toggle-mode" type="button"> Sign Up</button>
+          </div>
+        </div>
+
         <!-- ════ Start Screen ════ -->
-        <div id="start-screen">
+        <div id="start-screen" class="hidden">
+          <!-- Logged-in user pill -->
+          <div class="user-pill">
+            <span class="user-email" id="user-email">user@example.com</span>
+            <button id="btn-logout" class="btn-logout">Sign out</button>
+          </div>
+
           <div class="quiz-icon">
             <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5" fill="#fff"/><circle cx="12" cy="12" r="9"/></svg>
           </div>
@@ -290,13 +401,20 @@
          Expert Tommy Quiz App
          ════════════════════════════════════════════════ */
 
-      /* ── 1. Configuration ───────────────────────────── */
+      /* ── 1. Supabase client ─────────────────────────
+         Anon key is safe for client-side use — it is
+         scoped by Supabase Row Level Security (RLS).  */
+      const SUPABASE_URL  = 'https://buxpfdoptfnqpghimjgn.supabase.co';
+      const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1eHBmZG9wdGZucXBnaGltamduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NjA3NDIsImV4cCI6MjA4OTIzNjc0Mn0.jUwRhUMGOujEyaQTcmzRYxCFRSGT2_SeG9CvlHgI8YA';
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      /* ── 2. Configuration ───────────────────────────── */
       const CONFIG = {
-        questionsPerRound: 5,   // how many questions to pick per game
-        feedbackDelay:     750, // ms to show correct/wrong colours before advancing
+        questionsPerRound: 5,
+        feedbackDelay:     750,
       };
 
-      /* ── 2. Question Bank ───────────────────────────── */
+      /* ── 3. Question Bank ───────────────────────────── */
       const QUESTION_BANK = [
         { question: "Which planet is known as the Red Planet?",        options: ["Venus", "Mars", "Jupiter", "Saturn"],                             correct: "Mars" },
         { question: "What is the chemical symbol for gold?",           options: ["Go", "Gd", "Au", "Ag"],                                           correct: "Au" },
@@ -312,61 +430,59 @@
         { question: "What is the hardest natural substance on Earth?", options: ["Gold", "Iron", "Diamond", "Quartz"],                               correct: "Diamond" },
       ];
 
-      /* ── 3. Result tiers (evaluated highest → lowest) ─ */
+      /* ── 4. Result tiers (highest → lowest) ────────── */
       const RESULT_TIERS = [
-        {
-          minScore:   5,
-          ringClass:  'ring-excellent',
-          badgeClass: 'badge-excellent',
-          badge:      '🏆 Perfect Score',
-          title:      'Excellent!',
-          getMessage: ()      => 'Outstanding! You aced every single question. You truly know your stuff!',
-        },
-        {
-          minScore:   3,
-          ringClass:  'ring-good',
-          badgeClass: 'badge-good',
-          badge:      '👍 Good Job',
-          title:      'Good Job!',
-          getMessage: (score) => `Well done! You got ${score} out of 5 correct. Keep sharpening those skills!`,
-        },
-        {
-          minScore:   0,
-          ringClass:  'ring-tryagain',
-          badgeClass: 'badge-tryagain',
-          badge:      '💪 Keep Going',
-          title:      'Try Again!',
-          getMessage: (score) => `You scored ${score} out of 5. Don't give up — try again and beat your score!`,
-        },
+        { minScore: 5, ringClass: 'ring-excellent', badgeClass: 'badge-excellent', badge: '🏆 Perfect Score', title: 'Excellent!',  getMessage: ()      => 'Outstanding! You aced every single question. You truly know your stuff!' },
+        { minScore: 3, ringClass: 'ring-good',      badgeClass: 'badge-good',      badge: '👍 Good Job',     title: 'Good Job!',   getMessage: (score) => `Well done! You got ${score} out of 5 correct. Keep sharpening those skills!` },
+        { minScore: 0, ringClass: 'ring-tryagain',  badgeClass: 'badge-tryagain',  badge: '💪 Keep Going',  title: 'Try Again!',  getMessage: (score) => `You scored ${score} out of 5. Don't give up — try again and beat your score!` },
       ];
 
-      /* ── 4. Game state ──────────────────────────────── */
+      /* ── 5. Game state ──────────────────────────────── */
       const state = {
-        questions:    [],  // shuffled subset for the current round
-        currentIndex: 0,   // which question is active
-        score:        0,   // number of correct answers
+        questions:    [],
+        currentIndex: 0,
+        score:        0,
+        authMode:     'signin', // 'signin' | 'signup'
       };
 
-      /* ── 5. Cached DOM references ───────────────────── */
+      /* ── 6. Cached DOM references ───────────────────── */
       const screens = {
+        auth:     document.getElementById('auth-screen'),
         start:    document.getElementById('start-screen'),
         question: document.getElementById('question-screen'),
         end:      document.getElementById('end-screen'),
       };
       const el = {
-        progressLabel:    document.getElementById('progress-label'),
-        progressFraction: document.getElementById('progress-fraction'),
-        progressBar:      document.getElementById('progress-bar'),
-        questionText:     document.getElementById('question-text'),
-        optionsGrid:      document.getElementById('options-grid'),
-        resultRing:       document.getElementById('result-ring'),
-        resultBadge:      document.getElementById('result-badge'),
-        resultTitle:      document.getElementById('result-title'),
-        resultMessage:    document.getElementById('result-message'),
-        resultScore:      document.getElementById('result-score-number'),
+        /* Auth */
+        authTitle:       document.getElementById('auth-title'),
+        authSubtitle:    document.getElementById('auth-subtitle'),
+        authError:       document.getElementById('auth-error'),
+        authErrorText:   document.getElementById('auth-error-text'),
+        authInfo:        document.getElementById('auth-info'),
+        authInfoText:    document.getElementById('auth-info-text'),
+        authEmail:       document.getElementById('auth-email'),
+        authPassword:    document.getElementById('auth-password'),
+        btnAuth:         document.getElementById('btn-auth'),
+        btnAuthLabel:    document.getElementById('btn-auth-label'),
+        btnToggleMode:   document.getElementById('btn-toggle-mode'),
+        authToggleText:  document.getElementById('auth-toggle-text'),
+        /* Start */
+        userEmail:       document.getElementById('user-email'),
+        /* Quiz */
+        progressLabel:   document.getElementById('progress-label'),
+        progressFraction:document.getElementById('progress-fraction'),
+        progressBar:     document.getElementById('progress-bar'),
+        questionText:    document.getElementById('question-text'),
+        optionsGrid:     document.getElementById('options-grid'),
+        /* Result */
+        resultRing:      document.getElementById('result-ring'),
+        resultBadge:     document.getElementById('result-badge'),
+        resultTitle:     document.getElementById('result-title'),
+        resultMessage:   document.getElementById('result-message'),
+        resultScore:     document.getElementById('result-score-number'),
       };
 
-      /* ── 6. Utility helpers ─────────────────────────── */
+      /* ── 7. Utility helpers ─────────────────────────── */
 
       /** Hide all screens then reveal the requested one. */
       function showScreen(name) {
@@ -384,7 +500,105 @@
         return copy;
       }
 
-      /* ── 7. Quiz flow ───────────────────────────────── */
+      /* ── 8. Auth helpers ────────────────────────────── */
+
+      /** Show an error banner on the auth screen. */
+      function showAuthError(msg) {
+        el.authErrorText.textContent = msg;
+        el.authError.classList.remove('hidden');
+        el.authInfo.classList.add('hidden');
+      }
+
+      /** Show a success/info banner on the auth screen. */
+      function showAuthInfo(msg) {
+        el.authInfoText.textContent = msg;
+        el.authInfo.classList.remove('hidden');
+        el.authError.classList.add('hidden');
+      }
+
+      /** Clear both auth banners. */
+      function clearAuthBanners() {
+        el.authError.classList.add('hidden');
+        el.authInfo.classList.add('hidden');
+      }
+
+      /** Put the auth button in a loading/idle state. */
+      function setAuthLoading(loading) {
+        el.btnAuth.disabled = loading;
+        el.btnAuthLabel.textContent = loading
+          ? ''
+          : (state.authMode === 'signin' ? 'Sign In' : 'Create Account');
+        const spinner = el.btnAuth.querySelector('.spinner');
+        if (loading && !spinner) {
+          const s = document.createElement('div');
+          s.className = 'spinner';
+          el.btnAuth.insertBefore(s, el.btnAuthLabel);
+        } else if (!loading && spinner) {
+          spinner.remove();
+        }
+      }
+
+      /** Update auth screen labels when toggling between sign-in and sign-up. */
+      function updateAuthMode() {
+        const isSignIn = state.authMode === 'signin';
+        el.authTitle.textContent       = isSignIn ? 'Welcome back'          : 'Create an account';
+        el.authSubtitle.textContent    = isSignIn ? 'Sign in to start the quiz' : 'Join to play the quiz';
+        el.btnAuthLabel.textContent    = isSignIn ? 'Sign In'               : 'Create Account';
+        el.authToggleText.textContent  = isSignIn ? "Don't have an account?" : 'Already have an account?';
+        el.btnToggleMode.textContent   = isSignIn ? ' Sign Up'              : ' Sign In';
+        el.authPassword.autocomplete   = isSignIn ? 'current-password'      : 'new-password';
+        clearAuthBanners();
+      }
+
+      /** Navigate to the start screen and show the signed-in user's email. */
+      function enterApp(session) {
+        el.userEmail.textContent = session.user.email;
+        showScreen('start');
+      }
+
+      /* ── 9. Auth actions ────────────────────────────── */
+
+      /** Handle the Sign In / Create Account button click. */
+      async function handleAuth() {
+        const email    = el.authEmail.value.trim();
+        const password = el.authPassword.value;
+
+        if (!email || !password) {
+          showAuthError('Please enter your email and password.');
+          return;
+        }
+
+        setAuthLoading(true);
+        clearAuthBanners();
+
+        if (state.authMode === 'signin') {
+          /* ── Sign in ── */
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          setAuthLoading(false);
+          if (error) { showAuthError(error.message); return; }
+          enterApp(data.session);
+
+        } else {
+          /* ── Sign up ── */
+          const { error } = await sb.auth.signUp({ email, password });
+          setAuthLoading(false);
+          if (error) { showAuthError(error.message); return; }
+          showAuthInfo('Account created! Check your email to confirm, then sign in.');
+          state.authMode = 'signin';
+          updateAuthMode();
+        }
+      }
+
+      /** Sign the current user out and return to the auth screen. */
+      async function handleLogout() {
+        await sb.auth.signOut();
+        el.authEmail.value    = '';
+        el.authPassword.value = '';
+        clearAuthBanners();
+        showScreen('auth');
+      }
+
+      /* ── 10. Quiz flow ──────────────────────────────── */
 
       /** Populate the question screen for the given index. */
       function renderQuestion(index) {
@@ -392,13 +606,11 @@
         const total = state.questions.length;
         const num   = index + 1;
 
-        /* Update progress indicators */
         el.progressLabel.textContent    = `Question ${num} of ${total}`;
         el.progressFraction.textContent = `${num} / ${total}`;
         el.progressBar.style.width      = `${(num / total) * 100}%`;
         el.questionText.textContent     = question;
 
-        /* Build option buttons */
         el.optionsGrid.innerHTML = '';
         options.forEach(opt => {
           const btn = document.createElement('button');
@@ -421,8 +633,6 @@
           btn.disabled = true;
           if (btn.textContent === q.correct) btn.classList.add('correct');
         });
-
-        /* Mark the chosen button red if it was wrong */
         if (!isCorrect) selected.classList.add('wrong');
 
         /* Advance after the feedback delay */
@@ -451,9 +661,8 @@
         showScreen('end');
       }
 
-      /* ── 8. Entry points ────────────────────────────── */
+      /* ── 11. Entry points ───────────────────────────── */
 
-      /** Begin a new round: pick questions, reset state, show first question. */
       function startQuiz() {
         state.questions    = shuffle(QUESTION_BANK).slice(0, CONFIG.questionsPerRound);
         state.currentIndex = 0;
@@ -462,14 +671,30 @@
         renderQuestion(0);
       }
 
-      /** Return to the start screen. */
       function restartQuiz() {
         showScreen('start');
       }
 
-      /* ── 9. Event listeners (no inline onclick attrs) ─ */
+      /* ── 12. Event listeners ────────────────────────── */
+      document.getElementById('auth-form').addEventListener('submit', handleAuth);
+      el.btnToggleMode.addEventListener('click', () => {
+        state.authMode = state.authMode === 'signin' ? 'signup' : 'signin';
+        updateAuthMode();
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', handleLogout);
       document.getElementById('btn-start').addEventListener('click', startQuiz);
       document.getElementById('btn-restart').addEventListener('click', restartQuiz);
+
+      /* ── 13. Boot: check for existing session ───────── */
+      (async () => {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          enterApp(session);
+        } else {
+          showScreen('auth');
+        }
+      })();
     </script>
   </body>
 </html>
