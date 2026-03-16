@@ -106,10 +106,7 @@
       .auth-info  { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
       .auth-error svg, .auth-info svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
 
-      .auth-toggle {
-        text-align: center; margin-top: 20px;
-        font-size: 0.875rem; color: var(--text-sub);
-      }
+      .auth-toggle { text-align: center; margin-top: 20px; font-size: 0.875rem; color: var(--text-sub); }
       .auth-toggle button {
         background: none; border: none; cursor: pointer;
         color: var(--primary); font-weight: 600; font-size: 0.875rem;
@@ -139,13 +136,13 @@
       }
       .btn-logout:hover { background: #c7d2fe; color: var(--primary-active); }
 
-      .quiz-meta       { display: flex; justify-content: center; background: var(--primary-light); border-radius: 12px; padding: 16px 8px; margin-bottom: 28px; }
+      .quiz-meta       { display: flex; justify-content: center; background: var(--primary-light); border-radius: 12px; padding: 16px 8px; margin-bottom: 20px; }
       .quiz-meta-item  { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
       .quiz-meta-value { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
       .quiz-meta-label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-sub); }
       .quiz-divider    { width: 1px; background: var(--border); align-self: stretch; margin: 4px 0; }
 
-      /* ── Primary button ── */
+      /* ── Button variants ── */
       .btn-primary {
         display: flex; align-items: center; justify-content: center; gap: 8px;
         width: 100%; min-height: 52px; padding: 14px 24px;
@@ -162,7 +159,22 @@
       .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
       .btn-primary svg     { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-      /* Loading spinner inside button */
+      .btn-secondary {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; min-height: 52px; padding: 14px 24px;
+        background: transparent; color: var(--primary);
+        font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+        border: 2px solid #c7d2fe; border-radius: 12px; cursor: pointer;
+        margin-top: 12px;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .btn-secondary:hover  { background: var(--primary-light); border-color: #a5b4fc; }
+      .btn-secondary:active { transform: scale(0.98); }
+      .btn-secondary svg    { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+      /* Loading spinner */
       .spinner {
         width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.35);
         border-top-color: #fff; border-radius: 50%;
@@ -210,7 +222,6 @@
       .result-score-ring.ring-excellent { border-color: #f59e0b; background: #fffbeb; }
       .result-score-ring.ring-good      { border-color: #10b981; background: #ecfdf5; }
       .result-score-ring.ring-tryagain  { border-color: #ef4444; background: #fef2f2; }
-
       .result-score-number { font-size: 1.875rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
       .ring-excellent .result-score-number { color: #d97706; }
       .ring-good      .result-score-number { color: #059669; }
@@ -221,9 +232,108 @@
       .badge-excellent       { background: #fef3c7; color: #92400e; }
       .badge-good            { background: #d1fae5; color: #065f46; }
       .badge-tryagain        { background: #fee2e2; color: #991b1b; }
-
       .result-title   { font-size: clamp(1.25rem, 5vw, 1.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
       .result-message { font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 28px; }
+
+      /* ── Tasks screen ── */
+      .tasks-header {
+        display: flex; align-items: center; gap: 12px;
+        margin-bottom: 24px;
+      }
+      .btn-back {
+        width: 36px; height: 36px; flex-shrink: 0;
+        background: var(--primary-light); border: none; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; color: var(--primary);
+        transition: background 0.15s, transform 0.1s;
+        touch-action: manipulation;
+      }
+      .btn-back:hover  { background: var(--primary-light-hover); }
+      .btn-back:active { transform: scale(0.95); }
+      .btn-back svg    { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .tasks-heading   { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+      .tasks-count     { margin-left: auto; font-size: 0.8rem; font-weight: 600; color: var(--text-sub); background: var(--primary-light); padding: 4px 10px; border-radius: 999px; }
+
+      /* Task add row */
+      .task-add-row {
+        display: flex; gap: 10px; margin-bottom: 20px;
+      }
+      .task-input {
+        flex: 1; min-height: 48px; padding: 12px 14px;
+        font-family: 'Inter', sans-serif; font-size: 0.9375rem;
+        border: 1.5px solid var(--border); border-radius: 10px;
+        color: var(--text-heading); background: #fafafa;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .task-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+      .task-input::placeholder { color: #9ca3af; }
+      .btn-add-task {
+        min-height: 48px; padding: 0 18px; flex-shrink: 0;
+        background: var(--primary); color: #fff;
+        font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 700;
+        border: none; border-radius: 10px; cursor: pointer;
+        transition: background 0.15s, transform 0.1s;
+        touch-action: manipulation;
+        display: flex; align-items: center; gap: 6px;
+      }
+      .btn-add-task:hover   { background: var(--primary-hover); }
+      .btn-add-task:active  { transform: scale(0.97); }
+      .btn-add-task:disabled { opacity: 0.6; cursor: not-allowed; }
+      .btn-add-task svg     { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Task list */
+      .task-list { display: flex; flex-direction: column; gap: 8px; }
+
+      .task-item {
+        display: flex; align-items: center; gap: 12px;
+        background: #fafafa; border: 1.5px solid var(--border);
+        border-radius: 12px; padding: 14px 14px;
+        animation: slideIn 0.2s ease;
+      }
+      @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+      .task-check {
+        width: 20px; height: 20px; flex-shrink: 0;
+        border-radius: 50%; border: 2px solid #c7d2fe;
+        background: var(--primary-light);
+      }
+      .task-title  { flex: 1; font-size: 0.9375rem; font-weight: 500; color: var(--text-heading); line-height: 1.4; word-break: break-word; }
+      .task-date   { font-size: 0.75rem; color: #9ca3af; flex-shrink: 0; }
+      .btn-delete-task {
+        width: 32px; height: 32px; flex-shrink: 0;
+        background: none; border: none; border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; color: #9ca3af;
+        transition: background 0.15s, color 0.15s;
+        touch-action: manipulation;
+      }
+      .btn-delete-task:hover  { background: var(--error-bg); color: var(--error); }
+      .btn-delete-task:active { transform: scale(0.9); }
+      .btn-delete-task svg    { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* Tasks empty state */
+      .tasks-empty {
+        text-align: center; padding: 32px 16px;
+        color: var(--text-sub); font-size: 0.9rem;
+      }
+      .tasks-empty svg { width: 48px; height: 48px; stroke: #d1d5db; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 12px; display: block; }
+      .tasks-empty p   { font-weight: 500; }
+      .tasks-empty span { font-size: 0.8125rem; display: block; margin-top: 4px; }
+
+      /* Tasks loading skeleton */
+      .tasks-loading { display: flex; flex-direction: column; gap: 8px; }
+      .task-skeleton {
+        height: 52px; border-radius: 12px;
+        background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.2s infinite;
+      }
+      @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+      /* Tasks error */
+      .tasks-error { background: var(--error-bg); border: 1px solid var(--error-border); color: #991b1b; border-radius: 8px; padding: 10px 14px; font-size: 0.8125rem; font-weight: 500; margin-bottom: 12px; }
 
       /* ── YouTube CTA banner ── */
       .yt-banner {
@@ -262,6 +372,7 @@
         .btn-subscribe { padding: 9px 13px; font-size: 0.75rem; }
         .quiz-meta     { padding: 14px 4px; }
         .quiz-meta-label { font-size: 0.625rem; }
+        .task-date     { display: none; }
       }
       @media (max-width: 340px) {
         .yt-tagline { display: none; }
@@ -286,7 +397,6 @@
           <h1 class="auth-title" id="auth-title">Welcome back</h1>
           <p class="auth-subtitle" id="auth-subtitle">Sign in to start the quiz</p>
 
-          <!-- Error / success banners -->
           <div id="auth-error" class="auth-error hidden">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <span id="auth-error-text"></span>
@@ -297,20 +407,19 @@
           </div>
 
           <form id="auth-form" onsubmit="return false">
-          <div class="form-group">
-            <label class="form-label" for="auth-email">Email address</label>
-            <input id="auth-email" class="form-input" type="email" placeholder="you@example.com" autocomplete="email" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="auth-password">Password</label>
-            <input id="auth-password" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password" />
-          </div>
-
-          <button id="btn-auth" class="btn-primary" type="submit">
-            <span id="btn-auth-label">Sign In</span>
-          </button>
-
+            <div class="form-group">
+              <label class="form-label" for="auth-email">Email address</label>
+              <input id="auth-email" class="form-input" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auth-password">Password</label>
+              <input id="auth-password" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <button id="btn-auth" class="btn-primary" type="submit">
+              <span id="btn-auth-label">Sign In</span>
+            </button>
           </form>
+
           <div class="auth-toggle">
             <span id="auth-toggle-text">Don't have an account?</span>
             <button id="btn-toggle-mode" type="button"> Sign Up</button>
@@ -319,12 +428,10 @@
 
         <!-- ════ Start Screen ════ -->
         <div id="start-screen" class="hidden">
-          <!-- Logged-in user pill -->
           <div class="user-pill">
             <span class="user-email" id="user-email">user@example.com</span>
             <button id="btn-logout" class="btn-logout">Sign out</button>
           </div>
-
           <div class="quiz-icon">
             <svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5" fill="#fff"/><circle cx="12" cy="12" r="9"/></svg>
           </div>
@@ -350,6 +457,48 @@
             Start Quiz
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
+          <button id="btn-goto-tasks" class="btn-secondary">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            My Tasks
+          </button>
+        </div>
+
+        <!-- ════ Tasks Screen ════ -->
+        <div id="tasks-screen" class="hidden">
+          <div class="tasks-header">
+            <button id="btn-tasks-back" class="btn-back" aria-label="Back">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="tasks-heading">My Tasks</span>
+            <span class="tasks-count" id="tasks-count">0</span>
+          </div>
+
+          <!-- Add task row -->
+          <div class="task-add-row">
+            <input id="task-input" class="task-input" type="text" placeholder="Add a new task…" maxlength="200" />
+            <button id="btn-add-task" class="btn-add-task">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add
+            </button>
+          </div>
+
+          <!-- Error message -->
+          <div id="tasks-error" class="tasks-error hidden"></div>
+
+          <!-- List area: loading / empty / items -->
+          <div id="tasks-list-area">
+            <div id="tasks-loading" class="tasks-loading">
+              <div class="task-skeleton"></div>
+              <div class="task-skeleton"></div>
+              <div class="task-skeleton"></div>
+            </div>
+            <div id="tasks-empty" class="tasks-empty hidden">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="12" y2="13"/></svg>
+              <p>No tasks yet</p>
+              <span>Type above and press Add to get started.</span>
+            </div>
+            <div id="task-list" class="task-list hidden"></div>
+          </div>
         </div>
 
         <!-- ════ Question Screen ════ -->
@@ -404,8 +553,8 @@
       /* ── 1. Supabase client ─────────────────────────
          Anon key is safe for client-side use — it is
          scoped by Supabase Row Level Security (RLS).  */
-      const SUPABASE_URL  = 'https://buxpfdoptfnqpghimjgn.supabase.co';
-      const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1eHBmZG9wdGZucXBnaGltamduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NjA3NDIsImV4cCI6MjA4OTIzNjc0Mn0.jUwRhUMGOujEyaQTcmzRYxCFRSGT2_SeG9CvlHgI8YA';
+      const SUPABASE_URL = 'https://buxpfdoptfnqpghimjgn.supabase.co';
+      const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1eHBmZG9wdGZucXBnaGltamduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NjA3NDIsImV4cCI6MjA4OTIzNjc0Mn0.jUwRhUMGOujEyaQTcmzRYxCFRSGT2_SeG9CvlHgI8YA';
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
       /* ── 2. Configuration ───────────────────────────── */
@@ -437,49 +586,61 @@
         { minScore: 0, ringClass: 'ring-tryagain',  badgeClass: 'badge-tryagain',  badge: '💪 Keep Going',  title: 'Try Again!',  getMessage: (score) => `You scored ${score} out of 5. Don't give up — try again and beat your score!` },
       ];
 
-      /* ── 5. Game state ──────────────────────────────── */
+      /* ── 5. App state ───────────────────────────────── */
       const state = {
+        /* Auth */
+        session:      null,
+        authMode:     'signin',
+        /* Quiz */
         questions:    [],
         currentIndex: 0,
         score:        0,
-        authMode:     'signin', // 'signin' | 'signup'
       };
 
       /* ── 6. Cached DOM references ───────────────────── */
       const screens = {
         auth:     document.getElementById('auth-screen'),
         start:    document.getElementById('start-screen'),
+        tasks:    document.getElementById('tasks-screen'),
         question: document.getElementById('question-screen'),
         end:      document.getElementById('end-screen'),
       };
       const el = {
         /* Auth */
-        authTitle:       document.getElementById('auth-title'),
-        authSubtitle:    document.getElementById('auth-subtitle'),
-        authError:       document.getElementById('auth-error'),
-        authErrorText:   document.getElementById('auth-error-text'),
-        authInfo:        document.getElementById('auth-info'),
-        authInfoText:    document.getElementById('auth-info-text'),
-        authEmail:       document.getElementById('auth-email'),
-        authPassword:    document.getElementById('auth-password'),
-        btnAuth:         document.getElementById('btn-auth'),
-        btnAuthLabel:    document.getElementById('btn-auth-label'),
-        btnToggleMode:   document.getElementById('btn-toggle-mode'),
-        authToggleText:  document.getElementById('auth-toggle-text'),
+        authTitle:        document.getElementById('auth-title'),
+        authSubtitle:     document.getElementById('auth-subtitle'),
+        authError:        document.getElementById('auth-error'),
+        authErrorText:    document.getElementById('auth-error-text'),
+        authInfo:         document.getElementById('auth-info'),
+        authInfoText:     document.getElementById('auth-info-text'),
+        authEmail:        document.getElementById('auth-email'),
+        authPassword:     document.getElementById('auth-password'),
+        btnAuth:          document.getElementById('btn-auth'),
+        btnAuthLabel:     document.getElementById('btn-auth-label'),
+        btnToggleMode:    document.getElementById('btn-toggle-mode'),
+        authToggleText:   document.getElementById('auth-toggle-text'),
         /* Start */
-        userEmail:       document.getElementById('user-email'),
+        userEmail:        document.getElementById('user-email'),
+        /* Tasks */
+        tasksCount:       document.getElementById('tasks-count'),
+        taskInput:        document.getElementById('task-input'),
+        btnAddTask:       document.getElementById('btn-add-task'),
+        tasksError:       document.getElementById('tasks-error'),
+        tasksLoading:     document.getElementById('tasks-loading'),
+        tasksEmpty:       document.getElementById('tasks-empty'),
+        taskList:         document.getElementById('task-list'),
         /* Quiz */
-        progressLabel:   document.getElementById('progress-label'),
-        progressFraction:document.getElementById('progress-fraction'),
-        progressBar:     document.getElementById('progress-bar'),
-        questionText:    document.getElementById('question-text'),
-        optionsGrid:     document.getElementById('options-grid'),
+        progressLabel:    document.getElementById('progress-label'),
+        progressFraction: document.getElementById('progress-fraction'),
+        progressBar:      document.getElementById('progress-bar'),
+        questionText:     document.getElementById('question-text'),
+        optionsGrid:      document.getElementById('options-grid'),
         /* Result */
-        resultRing:      document.getElementById('result-ring'),
-        resultBadge:     document.getElementById('result-badge'),
-        resultTitle:     document.getElementById('result-title'),
-        resultMessage:   document.getElementById('result-message'),
-        resultScore:     document.getElementById('result-score-number'),
+        resultRing:       document.getElementById('result-ring'),
+        resultBadge:      document.getElementById('result-badge'),
+        resultTitle:      document.getElementById('result-title'),
+        resultMessage:    document.getElementById('result-message'),
+        resultScore:      document.getElementById('result-score-number'),
       };
 
       /* ── 7. Utility helpers ─────────────────────────── */
@@ -500,86 +661,73 @@
         return copy;
       }
 
+      /** Format a UTC date string to a short readable date. */
+      function formatDate(iso) {
+        return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      }
+
       /* ── 8. Auth helpers ────────────────────────────── */
 
-      /** Show an error banner on the auth screen. */
       function showAuthError(msg) {
         el.authErrorText.textContent = msg;
         el.authError.classList.remove('hidden');
         el.authInfo.classList.add('hidden');
       }
 
-      /** Show a success/info banner on the auth screen. */
       function showAuthInfo(msg) {
         el.authInfoText.textContent = msg;
         el.authInfo.classList.remove('hidden');
         el.authError.classList.add('hidden');
       }
 
-      /** Clear both auth banners. */
       function clearAuthBanners() {
         el.authError.classList.add('hidden');
         el.authInfo.classList.add('hidden');
       }
 
-      /** Put the auth button in a loading/idle state. */
       function setAuthLoading(loading) {
         el.btnAuth.disabled = loading;
-        el.btnAuthLabel.textContent = loading
-          ? ''
-          : (state.authMode === 'signin' ? 'Sign In' : 'Create Account');
+        el.btnAuthLabel.textContent = loading ? '' : (state.authMode === 'signin' ? 'Sign In' : 'Create Account');
         const spinner = el.btnAuth.querySelector('.spinner');
         if (loading && !spinner) {
-          const s = document.createElement('div');
-          s.className = 'spinner';
+          const s = document.createElement('div'); s.className = 'spinner';
           el.btnAuth.insertBefore(s, el.btnAuthLabel);
-        } else if (!loading && spinner) {
-          spinner.remove();
-        }
+        } else if (!loading && spinner) { spinner.remove(); }
       }
 
-      /** Update auth screen labels when toggling between sign-in and sign-up. */
       function updateAuthMode() {
         const isSignIn = state.authMode === 'signin';
-        el.authTitle.textContent       = isSignIn ? 'Welcome back'          : 'Create an account';
-        el.authSubtitle.textContent    = isSignIn ? 'Sign in to start the quiz' : 'Join to play the quiz';
-        el.btnAuthLabel.textContent    = isSignIn ? 'Sign In'               : 'Create Account';
-        el.authToggleText.textContent  = isSignIn ? "Don't have an account?" : 'Already have an account?';
-        el.btnToggleMode.textContent   = isSignIn ? ' Sign Up'              : ' Sign In';
-        el.authPassword.autocomplete   = isSignIn ? 'current-password'      : 'new-password';
+        el.authTitle.textContent      = isSignIn ? 'Welcome back'           : 'Create an account';
+        el.authSubtitle.textContent   = isSignIn ? 'Sign in to start the quiz' : 'Join to play the quiz';
+        el.btnAuthLabel.textContent   = isSignIn ? 'Sign In'                : 'Create Account';
+        el.authToggleText.textContent = isSignIn ? "Don't have an account?" : 'Already have an account?';
+        el.btnToggleMode.textContent  = isSignIn ? ' Sign Up'               : ' Sign In';
+        el.authPassword.autocomplete  = isSignIn ? 'current-password'       : 'new-password';
         clearAuthBanners();
       }
 
-      /** Navigate to the start screen and show the signed-in user's email. */
       function enterApp(session) {
+        state.session = session;
         el.userEmail.textContent = session.user.email;
         showScreen('start');
       }
 
       /* ── 9. Auth actions ────────────────────────────── */
 
-      /** Handle the Sign In / Create Account button click. */
       async function handleAuth() {
         const email    = el.authEmail.value.trim();
         const password = el.authPassword.value;
-
-        if (!email || !password) {
-          showAuthError('Please enter your email and password.');
-          return;
-        }
+        if (!email || !password) { showAuthError('Please enter your email and password.'); return; }
 
         setAuthLoading(true);
         clearAuthBanners();
 
         if (state.authMode === 'signin') {
-          /* ── Sign in ── */
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
           setAuthLoading(false);
           if (error) { showAuthError(error.message); return; }
           enterApp(data.session);
-
         } else {
-          /* ── Sign up ── */
           const { error } = await sb.auth.signUp({ email, password });
           setAuthLoading(false);
           if (error) { showAuthError(error.message); return; }
@@ -589,18 +737,132 @@
         }
       }
 
-      /** Sign the current user out and return to the auth screen. */
       async function handleLogout() {
         await sb.auth.signOut();
-        el.authEmail.value    = '';
-        el.authPassword.value = '';
+        state.session = null;
+        el.authEmail.value = ''; el.authPassword.value = '';
         clearAuthBanners();
         showScreen('auth');
       }
 
-      /* ── 10. Quiz flow ──────────────────────────────── */
+      /* ── 10. Tasks — database operations ───────────── */
 
-      /** Populate the question screen for the given index. */
+      /** Show the tasks screen and load tasks from Supabase. */
+      async function openTasks() {
+        showScreen('tasks');
+        await loadTasks();
+      }
+
+      /** Fetch all tasks for the current user, newest first. */
+      async function loadTasks() {
+        /* Show skeleton loaders while fetching */
+        el.tasksLoading.classList.remove('hidden');
+        el.tasksEmpty.classList.add('hidden');
+        el.taskList.classList.add('hidden');
+        el.tasksError.classList.add('hidden');
+
+        const { data, error } = await sb
+          .from('tasks')
+          .select('id, title, created_at')
+          .order('created_at', { ascending: false });
+
+        el.tasksLoading.classList.add('hidden');
+
+        if (error) {
+          el.tasksError.textContent = 'Could not load tasks: ' + error.message;
+          el.tasksError.classList.remove('hidden');
+          return;
+        }
+
+        renderTaskList(data);
+      }
+
+      /** Insert a new task into Supabase then refresh the list. */
+      async function addTask() {
+        const title = el.taskInput.value.trim();
+        if (!title) return;
+
+        el.btnAddTask.disabled = true;
+        el.tasksError.classList.add('hidden');
+
+        const { error } = await sb
+          .from('tasks')
+          .insert({ title, user_id: state.session.user.id });
+
+        el.btnAddTask.disabled = false;
+
+        if (error) {
+          el.tasksError.textContent = 'Could not add task: ' + error.message;
+          el.tasksError.classList.remove('hidden');
+          return;
+        }
+
+        el.taskInput.value = '';
+        await loadTasks();
+      }
+
+      /** Delete a task by its id then refresh the list. */
+      async function deleteTask(id, btnEl) {
+        btnEl.disabled = true;
+        el.tasksError.classList.add('hidden');
+
+        const { error } = await sb
+          .from('tasks')
+          .delete()
+          .eq('id', id);
+
+        if (error) {
+          btnEl.disabled = false;
+          el.tasksError.textContent = 'Could not delete task: ' + error.message;
+          el.tasksError.classList.remove('hidden');
+          return;
+        }
+
+        await loadTasks();
+      }
+
+      /** Render the task list (or empty state) from fetched data. */
+      function renderTaskList(tasks) {
+        /* Update count badge */
+        el.tasksCount.textContent = tasks.length;
+
+        if (tasks.length === 0) {
+          el.tasksEmpty.classList.remove('hidden');
+          el.taskList.classList.add('hidden');
+          return;
+        }
+
+        el.tasksEmpty.classList.add('hidden');
+        el.taskList.innerHTML = '';
+
+        tasks.forEach(task => {
+          const item = document.createElement('div');
+          item.className = 'task-item';
+          item.innerHTML = `
+            <div class="task-check"></div>
+            <span class="task-title">${escapeHtml(task.title)}</span>
+            <span class="task-date">${formatDate(task.created_at)}</span>
+            <button class="btn-delete-task" aria-label="Delete task">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </button>`;
+
+          item.querySelector('.btn-delete-task').addEventListener('click', function () {
+            deleteTask(task.id, this);
+          });
+
+          el.taskList.appendChild(item);
+        });
+
+        el.taskList.classList.remove('hidden');
+      }
+
+      /** Safely escape HTML to prevent XSS in task titles. */
+      function escapeHtml(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      /* ── 11. Quiz flow ──────────────────────────────── */
+
       function renderQuestion(index) {
         const { question, options } = state.questions[index];
         const total = state.questions.length;
@@ -621,47 +883,37 @@
         });
       }
 
-      /** Handle an option click: score, give feedback, then advance. */
       function handleAnswer(selected, answer) {
         const q         = state.questions[state.currentIndex];
         const isCorrect = answer === q.correct;
-
         if (isCorrect) state.score++;
 
-        /* Lock all options and reveal the correct answer */
         el.optionsGrid.querySelectorAll('.option-btn').forEach(btn => {
           btn.disabled = true;
           if (btn.textContent === q.correct) btn.classList.add('correct');
         });
         if (!isCorrect) selected.classList.add('wrong');
 
-        /* Advance after the feedback delay */
         setTimeout(() => {
           state.currentIndex++;
-          if (state.currentIndex < state.questions.length) {
-            renderQuestion(state.currentIndex);
-          } else {
-            showResult();
-          }
+          if (state.currentIndex < state.questions.length) renderQuestion(state.currentIndex);
+          else showResult();
         }, CONFIG.feedbackDelay);
       }
 
-      /** Display the result screen with score and performance tier. */
       function showResult() {
         const { score } = state;
         const tier = RESULT_TIERS.find(t => score >= t.minScore);
-
         el.resultScore.textContent   = score;
         el.resultRing.className      = `result-score-ring ${tier.ringClass}`;
         el.resultBadge.className     = `result-badge ${tier.badgeClass}`;
         el.resultBadge.textContent   = tier.badge;
         el.resultTitle.textContent   = tier.title;
         el.resultMessage.textContent = tier.getMessage(score);
-
         showScreen('end');
       }
 
-      /* ── 11. Entry points ───────────────────────────── */
+      /* ── 12. Entry points ───────────────────────────── */
 
       function startQuiz() {
         state.questions    = shuffle(QUESTION_BANK).slice(0, CONFIG.questionsPerRound);
@@ -671,11 +923,7 @@
         renderQuestion(0);
       }
 
-      function restartQuiz() {
-        showScreen('start');
-      }
-
-      /* ── 12. Event listeners ────────────────────────── */
+      /* ── 13. Event listeners ────────────────────────── */
       document.getElementById('auth-form').addEventListener('submit', handleAuth);
       el.btnToggleMode.addEventListener('click', () => {
         state.authMode = state.authMode === 'signin' ? 'signup' : 'signin';
@@ -684,16 +932,21 @@
 
       document.getElementById('btn-logout').addEventListener('click', handleLogout);
       document.getElementById('btn-start').addEventListener('click', startQuiz);
-      document.getElementById('btn-restart').addEventListener('click', restartQuiz);
+      document.getElementById('btn-restart').addEventListener('click', () => showScreen('start'));
 
-      /* ── 13. Boot: check for existing session ───────── */
+      /* Tasks navigation */
+      document.getElementById('btn-goto-tasks').addEventListener('click', openTasks);
+      document.getElementById('btn-tasks-back').addEventListener('click', () => showScreen('start'));
+
+      /* Add task on button click or Enter key */
+      el.btnAddTask.addEventListener('click', addTask);
+      el.taskInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+      /* ── 14. Boot: restore session if one exists ────── */
       (async () => {
         const { data: { session } } = await sb.auth.getSession();
-        if (session) {
-          enterApp(session);
-        } else {
-          showScreen('auth');
-        }
+        if (session) enterApp(session);
+        else showScreen('auth');
       })();
     </script>
   </body>
